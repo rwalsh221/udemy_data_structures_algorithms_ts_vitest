@@ -51,4 +51,52 @@ export class LinkedList {
     }
     return temp;
   }
+
+  shift() {
+    if (this.head === null) {
+      return undefined;
+    }
+    let temp;
+    if (this.length === 1) {
+      temp = this.head;
+      this.head = null;
+      this.tail = null;
+    } else {
+      temp = this.head;
+      this.head = temp.next;
+      temp.next = null;
+    }
+    this.length -= 1;
+    return temp;
+  }
+
+  unShift(value: number) {
+    const newNode = new Node(value);
+    if (this.head === null || this.tail === null) {
+      this.head = newNode;
+      this.tail = newNode;
+    } else {
+      newNode.next = this.head;
+      this.head = newNode;
+    }
+    this.length += 1;
+  }
+
+  get(index: number) {
+    if (index < 0 || index >= this.length) {
+      return undefined;
+    }
+    if (index === 0) {
+      return this.head;
+    }
+    if (index === this.length - 1) {
+      return this.tail;
+    }
+
+    let temp = this.head as Node;
+    for (let i = 0; i < index; i++) {
+      temp = temp.next as Node;
+    }
+    return temp;
+  }
 }
