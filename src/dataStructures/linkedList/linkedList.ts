@@ -29,6 +29,7 @@ export class LinkedList {
       this.tail = newNode;
     }
     this.length += 1;
+    return true;
   }
 
   pop() {
@@ -80,6 +81,7 @@ export class LinkedList {
       this.head = newNode;
     }
     this.length += 1;
+    return true;
   }
 
   get(index: number) {
@@ -87,10 +89,10 @@ export class LinkedList {
       return undefined;
     }
     if (index === 0) {
-      return this.head;
+      return this.head as Node;
     }
     if (index === this.length - 1) {
-      return this.tail;
+      return this.tail as Node;
     }
 
     let temp = this.head as Node;
@@ -98,5 +100,79 @@ export class LinkedList {
       temp = temp.next as Node;
     }
     return temp;
+  }
+
+  set(index: number, value: number) {
+    const nodeAtIndex = this.get(index);
+
+    if (nodeAtIndex) {
+      nodeAtIndex.value = value;
+      return true;
+    }
+    return false;
+  }
+
+  insert(index: number, value: number) {
+    if (index < 0 || index > this.length) {
+      return false;
+    }
+    if (index === 0) {
+      return this.unShift(value);
+    }
+    if (index === this.length) {
+      return this.push(value);
+    }
+
+    const newNode = new Node(value);
+    const nodeAtIndex = this.get(index - 1) as Node;
+
+    newNode.next = nodeAtIndex?.next;
+    nodeAtIndex.next = newNode;
+
+    this.length += 1;
+
+    return true;
+  }
+
+  remove(index: number) {
+    if (index < 0 || index > this.length - 1) {
+      return false;
+    }
+    if (index === 0) {
+      return this.shift();
+    }
+    if (index === this.length - 1) {
+      return this.pop();
+    }
+
+    const pre = this.get(index - 1) as Node;
+    const temp = pre.next as Node;
+
+    pre.next = temp?.next as Node;
+    temp.next = null;
+
+    this.length -= 1;
+    return temp;
+  }
+
+  reverse() {
+    if (this.head === null || this.tail === null) {
+      return false;
+    }
+
+    let temp = this.head;
+    let pre = null;
+    let next = temp;
+
+    this.head = this.tail;
+    this.tail = temp;
+
+    for (let i = 0; i < this.length; i++) {
+      next = temp.next;
+      temp.next = pre;
+      pre = temp;
+
+      temp = next;
+    }
   }
 }

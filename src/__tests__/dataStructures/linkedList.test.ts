@@ -260,4 +260,152 @@ describe("LinkedList Tests", () => {
     expect(newLinkedList.get(9)?.value).toEqual(10);
     expect(newLinkedList.get(10)?.value).toEqual(undefined);
   });
+
+  test("linkedList set method", () => {
+    const newLinkedList = new LinkedList();
+
+    // SET EMPTY LINKEDLIST
+    expect(newLinkedList.head).toEqual(null);
+    expect(newLinkedList.tail).toEqual(null);
+    expect(newLinkedList.length).toEqual(0);
+
+    // SET LINKEDLIST LENGTH 1
+    newLinkedList.push(1);
+
+    expect(newLinkedList.set(0, 2)).toEqual(true);
+    expect(newLinkedList.get(0)?.value).toEqual(2);
+
+    // SET LINKEDLIST LENGTH 2
+    newLinkedList.push(2);
+
+    expect(newLinkedList.set(1, 20)).toEqual(true);
+    expect(newLinkedList.get(1)?.value).toEqual(20);
+
+    // SET LINKEDLIST LENGTH 3
+    newLinkedList.push(3);
+
+    expect(newLinkedList.set(1, 20)).toEqual(true);
+    expect(newLinkedList.get(1)?.value).toEqual(20);
+
+    // SET LINKEDLIST LENGTH 10
+    newLinkedList.push(4);
+    newLinkedList.push(5);
+    newLinkedList.push(6);
+    newLinkedList.push(7);
+    newLinkedList.push(8);
+    newLinkedList.push(9);
+    newLinkedList.push(10);
+
+    expect(newLinkedList.set(4, 50)).toEqual(true);
+    expect(newLinkedList.get(4)?.value).toEqual(50);
+
+    // SET LINKEDLIST INDEX OUT OF RANGE
+
+    expect(newLinkedList.set(-1, 10)).toEqual(false);
+    expect(newLinkedList.set(10, 10)).toEqual(false);
+  });
+
+  test("LINKEDLIST INSERT METHOD", () => {
+    const newLinkedList = new LinkedList();
+
+    // INSERT EMPTY LINKEDLIST
+    expect(newLinkedList.head).toEqual(null);
+    expect(newLinkedList.tail).toEqual(null);
+    expect(newLinkedList.length).toEqual(0);
+    expect(newLinkedList.insert(0, 1)).toEqual(true);
+    expect(newLinkedList.get(0)?.value).toEqual(1);
+
+    // INSERT LINKEDLIST LENGTH 1
+    expect(newLinkedList.insert(1, 2)).toEqual(true);
+    expect(newLinkedList.get(1)?.value).toEqual(2);
+
+    // INSERT LINKEDLIST LENGTH 2
+    expect(newLinkedList.insert(1, 3)).toEqual(true);
+    expect(newLinkedList.get(1)?.value).toEqual(3);
+
+    // INSERT LINKEDLIST LENGTH 3
+    expect(newLinkedList.insert(2, 4)).toEqual(true);
+    expect(newLinkedList.get(2)?.value).toEqual(4);
+
+    // INSERT LINKEDLIST OUT OF RANGE
+    expect(newLinkedList.insert(-1, 3)).toEqual(false);
+    expect(newLinkedList.insert(5, 3)).toEqual(false);
+  });
+
+  test("LINKEDLIST REMOVE METHOD", () => {
+    const newLinkedList = new LinkedList();
+
+    // REMOVE EMPTY LINKEDLIST
+    expect(newLinkedList.head).toEqual(null);
+    expect(newLinkedList.tail).toEqual(null);
+    expect(newLinkedList.length).toEqual(0);
+    expect(newLinkedList.remove(0)).toEqual(false);
+
+    // REMOVE LINKEDLIST LENGTH 1
+    newLinkedList.push(1);
+
+    let removedNode = newLinkedList.remove(0);
+    expect(removedNode).toBeDefined();
+    expect(removedNode).toBeTruthy();
+    expect(removedNode).toHaveProperty("value");
+    expect((removedNode as Node).value).toEqual(1);
+
+    // REMOVE LINKEDLIST LENGTH 2
+    newLinkedList.push(1);
+    newLinkedList.push(2);
+
+    removedNode = newLinkedList.remove(1);
+    expect(removedNode).toBeDefined();
+    expect(removedNode).toBeTruthy();
+    expect(removedNode).toHaveProperty("value");
+    expect((removedNode as Node).value).toEqual(2);
+
+    // REMOVE LINKEDLIST LENGTH 3
+    newLinkedList.push(2);
+    newLinkedList.push(3);
+
+    removedNode = newLinkedList.remove(1);
+    expect(removedNode).toBeDefined();
+    expect(removedNode).toBeTruthy();
+    expect(removedNode).toHaveProperty("value");
+    expect((removedNode as Node).value).toEqual(2);
+
+    // REMOVE LINKEDLIST LENGTH 10
+    newLinkedList.push(2);
+    newLinkedList.push(4);
+    newLinkedList.push(5);
+    newLinkedList.push(6);
+    newLinkedList.push(7);
+    newLinkedList.push(8);
+    newLinkedList.push(9);
+    newLinkedList.push(10);
+
+    console.log(newLinkedList);
+    removedNode = newLinkedList.remove(4);
+    expect(removedNode).toBeDefined();
+    expect(removedNode).toBeTruthy();
+    expect(removedNode).toHaveProperty("value");
+    expect((removedNode as Node).value).toEqual(5);
+  });
+
+  test("LINKED LIST REVERSE METHOD", () => {
+    const reversedLinkList = new LinkedList();
+    reversedLinkList.push(4);
+    reversedLinkList.push(3);
+    reversedLinkList.push(2);
+    reversedLinkList.push(1);
+
+    const newLinkedList = new LinkedList();
+
+    // REVERSE EMPTY LINKEDLIST
+    expect(newLinkedList.reverse()).toEqual(false);
+
+    newLinkedList.push(1);
+    newLinkedList.push(2);
+    newLinkedList.push(3);
+    newLinkedList.push(4);
+
+    newLinkedList.reverse();
+    expect(newLinkedList).toMatchObject(reversedLinkList);
+  });
 });
